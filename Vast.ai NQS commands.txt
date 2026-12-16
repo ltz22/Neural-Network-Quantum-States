@@ -1,0 +1,32 @@
+Vast.ai NQS commands
+
+cd /workspace
+pip install matplotlib
+tmux new -s nqs
+source /venv/main/bin/activate
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+python -u <name_of_file>.py --out_dir /workspace/runs --run_name <give_name>
+
+Watcher:
+source /venv/main/bin/activate
+pip install vastai
+vastai show instance $CONTAINER_ID --api-key $CONTAINER_API_KEY
+
+cat > /workspace/finish.sh <<'EOF'
+#!/bin/bash
+# wait until training exits (finished, crashed or interrupted)
+while pgrep -f original_network.py > /dev/null; do sleep 60; done
+sleep 30
+cd /workspace
+tar czf nqs_results.tar.gz runs train_L16.out
+# --- optional Google Drive backup goes here (part B) ---
+vastai stop instance $CONTAINER_ID --api-key $CONTAINER_API_KEY
+EOF
+chmod +x /workspace/finish.sh
+
+tmux new -s watcher
+source /venv/main/bin/activate      # if needed
+/workspace/finish.sh
+
+In powershell:
+tar -xzf nqs_results.tar.gz
