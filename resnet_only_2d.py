@@ -53,7 +53,7 @@ class Config:
     J: float = 1.0
     seed: int = 0
 
-    n: int = 5                  # residual blocks, two conv layers each: 10 layers
+    n: int = 3                  # residual blocks, two conv layers each: 10 layers
     channels: int = 8
     lift: int = 1
     mix_scale: float = 0.1
@@ -65,7 +65,7 @@ class Config:
     lr: float = 0.02
     mu: float = 0.9
     damping: tuple = (1e-3, 1e-5)
-    max_step: float = 1.0
+    max_step: float = 4.0
 
     flip_chunk: int = 131072
     grad_chunk: int = 512
